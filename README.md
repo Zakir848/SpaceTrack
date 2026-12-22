@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpaceTrack
 
-## Getting Started
+Next.js App Router, TypeScript, Tailwind CSS və React Icons ilə hazırlanmış tələbə layihəsi. Məlumatlar simulyasiyadır. Şəkillər təqdim olunan dizaynlardan götürülüb.
 
-First, run the development server:
+## Quraşdırma
+
+Layihə Node.js 24 ilə yoxlanılıb. Layihənin kök qovluğunda aşağıdakı əmrləri icra edin.
 
 ```bash
+npm ci --legacy-peer-deps
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[SpaceTrack](http://localhost:3000) səhifəsini açın. Production yoxlamasından əvvəl dev serverini dayandırın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Qısa demo
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Ana səhifəni yeniləyin. Başlıq dərhal görünür. Missiyalar 2, astronavtlar 3, peyklər 4, telemetriya 6 saniyə sonra gəlir. Hər komponent öz sorğusunu başladır. Readings komponenti Promise nəticəsini React use() ilə oxuyur.
+2. /missions səhifəsində Mars axtarın. Filtri və tarix sıralamasını dəyişin. View Details ilə missiyanı açın. Ekipaj, yeniliklər və əlaqəli missiyalar ayrıca yüklənir. /missions/999 ünvanında xəta səhifəsini yoxlayın.
+3. /dashboard səhifəsində Telemetry keçidinə basın. Next.js aktiv missions və crew slotlarını saxlayır. Səhifəni yenilədikdə əvvəlki vəziyyət olmadığı üçün uyğun alt marşrutu olmayan slotlar default.tsx göstərir.
+4. Overview ilə geri qayıdın. Simulate crew error düyməsini basın. Digər iki panel işləməyə davam edir. Try again ilə ekipajı bərpa edin.
+5. Refresh mission cache düyməsi Server Action vasitəsilə updateTag("missions") çağırır. Lokal məlumat sabit olduğundan rəqəmlər eyni qalır. lib/space.ts daxilində kataloq saatlarla, astronavtlar günlərlə keşlənir. Telemetriya hər yeni sorğuda yenidən hesablanır.
