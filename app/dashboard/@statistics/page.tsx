@@ -19,7 +19,7 @@ export default async function Statistics() {
   return (
     <>
       <h2>Mission Statistics</h2>
-      <div className="grid two">
+      <div className="grid grid-cols-1 xs:grid-cols-2">
         {missionStats.map((label) => (
           <div className="panel pad" key={label}>
             <p>{label}</p>

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-xs: 22.5rem;
+}
+
 :root {
   color-scheme: dark;
   --cyan: #37ecff;
@@ -133,24 +137,6 @@ nav .wrap {
 .grid > *,
 .row > * {
   min-width: 0;
-}
-.four {
-  grid-template-columns: repeat(4, 1fr);
-}
-.three {
-  grid-template-columns: repeat(3, 1fr);
-}
-.two {
-  grid-template-columns: repeat(2, 1fr);
-}
-.home {
-  grid-template-columns: minmax(0, 3fr) minmax(290px, 1fr);
-}
-.network {
-  grid-template-columns: 2fr 3fr;
-}
-.dashboard {
-  grid-template-columns: 1.1fr 1fr 1.25fr;
 }
 .panel,
 .hero,
@@ -296,7 +282,7 @@ select option {
   width: 100%;
   height: clamp(170px, 14vw, 230px);
 }
-.home .three {
+.home .grid {
   gap: 12px;
 }
 .home .card .pad {
@@ -387,15 +373,8 @@ progress::-webkit-progress-value {
     opacity: 0.4;
   }
 }
-@media (max-width: 1100px) {
-  .home,
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
-  .home aside {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+
+@media (width < 80rem) {
   nav .wrap {
     gap: 20px;
   }
@@ -405,47 +384,67 @@ progress::-webkit-progress-value {
   .links a {
     padding: 9px;
   }
-  .crew {
-    flex-direction: column;
-    padding: 14px;
-    align-items: stretch;
-  }
-  .crew img {
-    width: 100%;
-    object-position: center 25%;
+  .home aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero p {
     max-width: 52%;
   }
+  .crew {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+  .crew img {
+    width: 100%;
+    object-position: center 25%;
+    height: clamp(230px, 30vw, 330px);
+  }
 }
-@media (max-width: 850px) {
+
+@media (width < 64rem) {
   nav .wrap {
     flex-direction: column;
-    align-items: start;
     padding: 14px 0;
     gap: 10px;
   }
   .links {
     width: 100%;
-    overflow: auto;
-  }
-  .four,
-  .three {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .network {
-    grid-template-columns: 1fr;
+    justify-content: space-between;
   }
   .grid {
     gap: 14px;
   }
-  .home aside {
-    grid-template-columns: 1fr;
+  .home .card .cover {
+    height: 160px;
+  }
+  .home .card .pad {
+    padding: 12px;
+  }
+  .filters {
+    gap: 16px;
+  }
+  .hero h1 {
+    max-width: 65%;
   }
 }
-@media (max-width: 640px) {
-  .three:not(.faces),
-  .two {
+
+@media (width < 48rem) {
+  main.wrap {
+    gap: 16px;
+    margin: 16px auto;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    font-size: 14px;
+  }
+  .links a {
+    padding: 10px 2px;
+  }
+  .home aside {
     grid-template-columns: 1fr;
   }
   .hero {
@@ -455,28 +454,42 @@ progress::-webkit-progress-value {
     background-position:
       center,
       65% center;
-    background-color: #010a18a6;
+    background-color: #010a18b0;
     background-blend-mode: multiply, normal;
-  }
-  .hero p {
-    max-width: 100%;
-    font-size: 16px;
   }
   .hero h1,
   .hero p {
+    max-width: 100%;
     text-shadow: 0 2px 6px black;
+  }
+  .hero p {
+    font-size: 16px;
   }
   .actions {
     gap: 9px;
+    width: 100%;
   }
   .btn,
   input,
   select {
     font-size: 14px;
     padding: 10px;
+    min-height: 44px;
   }
-  input {
+  .actions input {
     width: 100%;
+    font-size: 16px;
+  }
+  .actions select,
+  .actions .btn,
+  .actions .panel {
+    flex: 1 1 auto;
+  }
+  .actions .panel {
+    padding: 10px;
+  }
+  .actions .panel p {
+    font-size: 12px;
   }
   .stat {
     gap: 8px;
@@ -490,32 +503,45 @@ progress::-webkit-progress-value {
   }
   .satellite {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .satellite > *,
   .satellite > :first-child {
     width: auto;
   }
   .crew img {
-    height: 320px;
+    height: clamp(260px, 80vw, 390px);
   }
-  .crew {
-    padding: 18px;
+  .cover,
+  .home .card .cover {
+    height: clamp(160px, 49vw, 280px);
   }
-  .faces {
-    grid-template-columns: repeat(3, 1fr);
+  .between {
+    flex-wrap: wrap;
+  }
+  .photo {
+    min-height: 180px;
+  }
+  .planet {
+    min-height: 260px;
   }
 }
 
-@media (max-width: 640px) {
-  .links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    text-align: center;
-    font-size: 14px;
+@media (width < 22.5rem) {
+  .hero,
+  .pad {
+    padding: 12px;
   }
-
-  .links a {
-    padding: 8px 2px;
+  .hero h1 {
+    font-size: 30px;
+  }
+  .stat {
+    justify-content: flex-start;
+  }
+  .links {
+    font-size: 13px;
+  }
+  .chart {
+    width: 36%;
   }
 }

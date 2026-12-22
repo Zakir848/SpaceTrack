@@ -12,7 +12,7 @@ export default function Satellites() {
   return (
     <>
       <h1>Satellite Network</h1>
-      <div className="grid four">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4">
         {satelliteStats.map(({ label, value }) => (
           <div className="panel pad row stat" key={label}>
             <LuSatellite />
@@ -23,7 +23,7 @@ export default function Satellites() {
           </div>
         ))}
       </div>
-      <div className="grid network">
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr]">
         <section className="panel pad stack">
           <h2>Orbit Visualization</h2>
           <p>Simulated positions around Earth</p>

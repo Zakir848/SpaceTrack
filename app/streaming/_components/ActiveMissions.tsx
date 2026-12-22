@@ -6,7 +6,7 @@ export default async function ActiveMissions() {
   const missions = await getMissions();
 
   return (
-    <div className="grid three">
+    <div className="grid grid-cols-1 md:grid-cols-3">
       {missions
         .filter((m) => m.status === "Active")
         .map((m) => (

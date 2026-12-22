@@ -64,7 +64,7 @@ export default function Catalog({ missions }: { missions: Mission[] }) {
           </select>
         </div>
       </div>
-      <div className="grid three">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {visibleMissions.map((m) => (
           <MissionCard key={m.id} mission={m} />
         ))}

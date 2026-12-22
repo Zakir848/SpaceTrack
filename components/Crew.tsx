@@ -51,7 +51,7 @@ export default function Crew({ people }: { people: Astronaut[] }) {
           ))}
         </select>
       </div>
-      <div className="grid three">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((person) => (
           <article className="panel row crew" key={person.name}>
             <Image

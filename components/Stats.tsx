@@ -18,7 +18,7 @@ export default function Stats() {
   ];
 
   return (
-    <div className="grid four">
+    <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4">
       {stats.map(({ label, value, Icon }) => (
         <div className="row panel pad stat" key={label}>
           <Icon />

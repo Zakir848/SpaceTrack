@@ -72,7 +72,7 @@ export default async function Detail({ params }: PageProps<"/missions/[id]">) {
       <Link className="link" href="/missions">
         ← All missions
       </Link>
-      <section className="panel grid two">
+      <section className="panel grid grid-cols-1 md:grid-cols-2">
         <div
           className="photo"
           style={{
@@ -89,7 +89,7 @@ export default async function Detail({ params }: PageProps<"/missions/[id]">) {
           <Progress value={mission.progress} />
         </div>
       </section>
-      <div className="grid three">
+      <div className="grid grid-cols-1 md:grid-cols-3">
         <section className="panel pad stack">
           <h2>Spacecraft</h2>
           <h3>{mission.ship}</h3>
@@ -117,7 +117,7 @@ export default async function Detail({ params }: PageProps<"/missions/[id]">) {
           </Suspense>
         </section>
       </div>
-      <div className="grid two">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <section className="panel pad stack">
           <h2>Mission Updates</h2>
           <Suspense fallback={<Skeleton />}>

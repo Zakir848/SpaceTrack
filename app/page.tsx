@@ -21,7 +21,7 @@ export default async function Home() {
       <Link href="/dashboard">
         <Stats />
       </Link>
-      <div className="grid home">
+      <div className="grid home grid-cols-1 xl:grid-cols-[3fr_1fr]">
         <section className="panel pad stack">
           <SectionTitle title="Active Missions" href="/missions" />
           <Suspense fallback={<Skeleton />}>
@@ -50,7 +50,7 @@ export default async function Home() {
           </section>
         </aside>
       </div>
-      <div className="grid two">
+      <div className="grid grid-cols-1 md:grid-cols-2">
         <section className="panel pad stack">
           <SectionTitle title="Satellite Info" href="/satellites" />
           <Suspense fallback={<Skeleton />}>

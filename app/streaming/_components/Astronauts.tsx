@@ -6,7 +6,7 @@ export default async function Astronauts() {
   const people = await getAstronauts();
 
   return (
-    <div className="grid three faces">
+    <div className="grid grid-cols-3 faces">
       {people.slice(0, 3).map((person) => (
         <div key={person.name}>
           <Image

@@ -36,7 +36,7 @@ export default async function About() {
           flights, meet their crews and explore satellite data.
         </p>
       </section>
-      <div className="grid three">
+      <div className="grid grid-cols-1 md:grid-cols-3">
         {features.map(({ href, title, Icon, text }) => (
           <Link href={href} className="panel pad stack stat" key={href}>
             <Icon />
@@ -45,7 +45,7 @@ export default async function About() {
           </Link>
         ))}
       </div>
-      <section className="grid two panel">
+      <section className="grid grid-cols-1 md:grid-cols-2 panel">
         <div className="photo launch" />
         <div className="pad stack">
           <h2>Our Mission</h2>
